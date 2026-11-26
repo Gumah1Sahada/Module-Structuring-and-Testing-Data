@@ -6,6 +6,25 @@ test("should return 11 for Ace of Spades", () => {
     });
 
 // Case 2: Handle Number Cards (2-10):
+test("should return 7 for seven of Hearts", () => {
+    const sevenofHearts = getCardValue("7");
+    expect(sevenofHearts).toEqual(7);
+})
 // Case 3: Handle Face Cards (J, Q, K):
+test("should return 10 for King of Diamonds", () => {
+    const kingofDiamonds = getCardValue("K");
+    expect(kingofDiamonds).toEqual(10);
+});
+
 // Case 4: Handle Ace (A):
+test("should return 11 for Ace of Clubs", () => {
+    const aceOfClubs = getCardValue("A");
+    expect(aceOfClubs).toEqual(11);
+    });
+
 // Case 5: Handle Invalid Cards:
+test("should throw an error for invalid card rank", () => {
+    expect(() => {
+        getCardValue("1♠");
+    }).toThrow("Invalid card rank.");
+    });
